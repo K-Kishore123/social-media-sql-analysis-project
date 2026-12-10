@@ -3,7 +3,8 @@
 A MySQL portfolio project that analyzes social-media activity, content performance, follower relationships, hashtag usage, and country-level engagement.
 
 **Author:** K KISHORE  
-**GitHub:** [K-Kishore123](https://github.com/K-Kishore123)
+**GitHub:** [K-Kishore123](https://github.com/K-Kishore123)  
+**LinkedIn:** [K Kishore](https://www.linkedin.com/in/k-kishore-77b73a37b/)
 
 ---
 
@@ -163,14 +164,15 @@ The `screenshots/` folder contains result screenshots captured from MySQL Workbe
 - In Q10, a user is counted as a followed user when at least one follower relationship exists. The query does not apply a separate follower-count threshold.
 - Bonus 1 reports an average number of interactions per post, not a percentage-based engagement rate.
 
-## Dataset and reuse note
-
-The database setup script is included in `database/`. Before making this repository public or redistributing the dataset file, verify that its original source terms allow redistribution. If permission is unclear or does not allow redistribution, remove the dataset dump from the public repository and provide an appropriate source/setup reference instead.
-
 ## Conclusion
 
 This project demonstrates how MySQL can be used to investigate social-media activity and engagement through joins, aggregations, subqueries, date/time functions, and relationship analysis. The query outputs can help explore user activity, content popularity, hashtag performance, and follower patterns.
 
 ---
 
-*For questions, suggestions, or feedback, you can connect through the GitHub profile linked above.*
+## Contact
+
+- **GitHub:** [K-Kishore123](https://github.com/K-Kishore123)
+- **LinkedIn:** [K Kishore](https://www.linkedin.com/in/k-kishore-77b73a37b/)
+
+Feel free to connect for questions, suggestions, or professional opportunities.
