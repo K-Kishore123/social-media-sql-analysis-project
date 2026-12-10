@@ -1,116 +1,128 @@
 # Social Media Analytics Using MySQL
 
-A SQL portfolio project that explores social-media activity and engagement across users, posts, comments, likes, followers, and hashtags.
+A MySQL portfolio project that analyzes social-media activity, content performance, follower relationships, hashtag usage, and country-level engagement.
+
+**Author:** K KISHORE  
+**GitHub:** [K-Kishore123](https://github.com/K-Kishore123)
+
+---
 
 ## Project overview
 
-This project uses MySQL to answer business questions about platform activity, popular content, hashtag usage, follower relationships, and country-level engagement.
+This project uses SQL to explore a social-media dataset and answer practical business questions. The analysis focuses on user activity, popular posts, likes and comments, hashtags, follower networks, posting patterns, and country-level comparisons.
 
-The repository is organized so that another person can understand the analysis and, subject to the dataset's redistribution permissions, reproduce it.
+The repository includes the SQL analysis script, database setup script, documentation, and screenshots of selected query outputs.
 
 ## Project objectives
 
-- Identify users with the highest combined post and comment activity.
-- Find the most-liked posts and their creators.
+- Measure user activity using posts and comments.
+- Identify highly liked posts and their creators.
 - Compare average likes per post across countries.
-- Identify frequently used hashtags.
+- Find hashtags used across many posts.
 - Rank users by follower count.
-- Find users who follow others but have never liked or commented.
-- Measure likes and comments associated with hashtags.
-- Identify busy posting hours and days.
-- Find users with no posting, liking, or commenting activity.
-- Compare users with followers across countries.
-- Explore additional engagement and follower-network questions.
+- Identify users who follow others but have never liked or commented on a post.
+- Compare likes and comments associated with hashtags.
+- Explore posting activity by hour and weekday.
+- Identify users with no posts, likes, or comments.
+- Compare the number of followed users across countries.
+- Explore additional user, hashtag, and country-level analysis.
+
+## Tools and technologies
+
+- **Database:** MySQL
+- **SQL client:** MySQL Workbench
+- **Version control:** Git
+- **Repository hosting:** GitHub
+
+## Database overview
+
+The database is named `Social_Media` and contains seven tables:
+
+| Table | Purpose |
+|---|---|
+| `users` | Stores user account details, join date, and country. |
+| `posts` | Stores posts created by users. |
+| `comments` | Stores comments made by users on posts. |
+| `likes` | Stores likes given by users to posts. |
+| `followers` | Stores directed follower relationships between users. |
+| `hashtags` | Stores hashtag names and categories. |
+| `post_hashtags` | Maps posts to their associated hashtags. |
+
+The `post_hashtags` table links posts and hashtags in a many-to-many relationship. The `followers` table records both the account being followed (`user_id`) and the account doing the following (`follower_user_id`).
+
+For column names, data types, keys, and relationship details, see [`docs/data_dictionary.md`](docs/data_dictionary.md).
+
+## Analysis included
+
+The analysis script contains **10 main business questions**. Posting activity is explored in two separate queries (hour and weekday), followed by **4 bonus analyses**.
+
+### Main business questions
+
+| No. | Analysis | What it answers |
+|---|---|---|
+| Q1 | Most Active Users | Which users have the highest combined number of posts and comments? |
+| Q2 | Most Liked Posts and Creators | Which posts received the most likes, and who created them? |
+| Q3 | Countries by Average Likes per Post | Which countries have the highest average likes per post? Posts with zero likes are included in the average. |
+| Q4 | Trending Hashtags | Which hashtags are associated with more than 20 posts? |
+| Q5 | Top Users by Follower Count | Which users have the largest follower counts? |
+| Q6 | Users Who Follow Others but Never Interacted | Which users follow at least one account but have never liked or commented on any post? |
+| Q7 | Hashtag Engagement | What are the total likes and comments associated with posts carrying each hashtag? |
+| Q8A | Busiest Posting Hours | During which hours are the most posts created? |
+| Q8B | Busiest Posting Days | Which weekdays have the highest posting activity? |
+| Q9 | Inactive Users | Which users have never posted, liked, or commented? |
+| Q10 | Countries with the Most Followed Users | Which countries have the most users with at least one follower? |
+
+### Bonus analyses
+
+1. **Average Interactions per Post by User** — calculates average likes plus comments per post for each user. This is an average interaction count, not an engagement percentage.
+2. **Mutual Followers** — identifies pairs of users who follow each other.
+3. **Most Used Hashtags by the Top Five Users by Follower Count** — examines hashtag usage among the five users with the largest follower counts.
+4. **Country-wise Engagement Leaderboard** — compares likes and comments on posts by the creator's country.
+
+The full business-question list is available in [`docs/business_questions.md`](docs/business_questions.md).
+
+## SQL concepts demonstrated
+
+- Filtering and sorting: `WHERE`, `ORDER BY`, `LIMIT`, `DISTINCT`
+- Joins: `INNER JOIN`, `LEFT JOIN`, and self joins
+- Aggregation: `COUNT()`, `SUM()`, `AVG()`, `GROUP BY`, and `HAVING`
+- Subqueries and derived tables
+- Correlated subqueries with `EXISTS` and `NOT EXISTS`
+- NULL handling with `COALESCE`
+- Conditional and numeric expressions
+- Date/time analysis with `HOUR()`, `DAYNAME()`, and `DAYOFWEEK()`
 
 ## Repository structure
 
 ```text
-social-media-sql-analysis/
+social-media-sql-analysis-project/
 ├── README.md
 ├── social_media_analysis.sql
 ├── database/
 │   └── social_media_analytics_dataset.sql
-├── screenshots/
-│   ├── Q1_Most_Active_Users.png
-│   ├── Q2_Most_Liked_Posts.png
-│   └── ...
-└── docs/
-    ├── data_dictionary.md
-    └── business_questions.md
+├── docs/
+│   ├── business_questions.md
+│   └── data_dictionary.md
+└── screenshots/
+    ├── Q1_Most_Active_Users.png
+    ├── Q2_Most_Liked_Posts.png
+    ├── Q5_Top_Influencers.png
+    └── Q7_Hashtag_Engagement.png
 ```
 
-The `screenshots/` and `docs/` folders can be added as their contents are prepared. Keep the filenames consistent with the files actually committed to the repository.
+## How to run the project
 
-## Database overview
+### Prerequisites
 
-The supplied dataset script is intended to create the `Social_Media` database and these seven tables:
+- MySQL Server
+- MySQL Workbench or another MySQL client that can execute `.sql` scripts
 
-| Table | Purpose |
-|---|---|
-| `users` | Social-media user details |
-| `posts` | Posts created by users |
-| `comments` | Comments and their authors |
-| `likes` | Likes and the users who gave them |
-| `followers` | Follower/followed-user relationships |
-| `hashtags` | Hashtag details |
-| `post_hashtags` | Mapping between posts and hashtags |
+### Setup and execution
 
-### Relationship notes
-
-- A user can create multiple posts.
-- A user can create multiple comments and likes.
-- A post can receive multiple likes and comments.
-- The `followers` table represents directed follower relationships.
-- `post_hashtags` connects posts and hashtags in a many-to-many relationship.
-
-Consult the dataset SQL file for the exact column definitions, keys, and constraints.
-
-## Analysis included
-
-### Main business analyses
-
-1. **Most Active Users** — ranks users by combined posts and comments.
-2. **Most Liked Posts and Creators** — finds the top posts by like count and displays their creators.
-3. **Countries by Average Likes per Post** — calculates the average likes received by posts created by users in each country.
-4. **Trending Hashtags** — finds hashtags used in more than 20 posts.
-5. **Top Users by Follower Count** — ranks users by the number of followers.
-6. **Followers Who Never Interacted** — finds users who follow at least one account but have never liked or commented on a post.
-7. **Hashtags with the Highest Engagement** — totals likes and comments associated with posts carrying each hashtag.
-8. **Busiest Posting Hours and Days** — analyzes posting activity by hour and day of week.
-9. **Inactive Users** — finds users who have never posted, liked, or commented.
-10. **Countries with the Most Followed Users** — counts users with at least one follower in each country.
-
-### Bonus analyses
-
-1. **Average Interactions per Post by User** — calculates average likes plus comments per post. This is an average count, not a percentage.
-2. **Mutual Followers** — identifies pairs of users who follow each other.
-3. **Most Used Hashtags by the Top Five Users by Follower Count** — finds popular hashtags in posts by the five users with the largest follower counts.
-4. **Country-wise Engagement Leaderboard** — totals likes and comments on posts by creator country.
-
-## SQL concepts demonstrated
-
-- `SELECT`, `WHERE`, and `DISTINCT`
-- `INNER JOIN` and `LEFT JOIN`
-- Self joins
-- Subqueries and derived tables
-- `EXISTS` and `NOT EXISTS`
-- Aggregate functions: `COUNT`, `SUM`, and `AVG`
-- `GROUP BY` and `HAVING`
-- `COALESCE` and `NULLIF`
-- `ORDER BY` and `LIMIT`
-- Date/time functions such as `HOUR`, `DAYNAME`, and `DAYOFWEEK`
-
-## Requirements
-
-- MySQL Server (use a version compatible with the SQL syntax in the scripts)
-- MySQL Workbench or another MySQL client
-
-## How to run
-
-1. Obtain the dataset script from the `database/` directory, subject to its license and redistribution terms.
+1. Clone or download this repository.
 2. Open `database/social_media_analytics_dataset.sql` in MySQL Workbench.
-3. Execute the dataset script to create and populate the database.
-4. Confirm the database and tables exist:
+3. Execute the dataset setup script to create and populate the `Social_Media` database.
+4. Confirm that the database and tables are available:
 
    ```sql
    USE Social_Media;
@@ -118,40 +130,47 @@ Consult the dataset SQL file for the exact column definitions, keys, and constra
    ```
 
 5. Open `social_media_analysis.sql`.
-6. Execute the validation section first, then run the analysis queries.
-7. Review the result grids. Query results depend on the dataset version.
+6. Run the database validation section at the beginning of the file.
+7. Execute the analysis queries and review each result grid.
 
-## Screenshots
+The analysis queries expect the database and tables to match the supplied setup script. Results depend on the data loaded into the database.
 
-Add screenshots of actual MySQL query result grids to the `screenshots/` directory. Recommended examples:
+## Selected query screenshots
 
-- Most active users
-- Most-liked posts
-- Trending hashtags
-- Top users by follower count
-- Posting activity by hour/day
-- Country-wise engagement
+The `screenshots/` folder contains result screenshots captured from MySQL Workbench:
 
-Only include screenshots captured from your own execution. Do not use illustrative or fabricated results.
+### Q1 — Most Active Users
 
-## Dataset attribution and permissions
+![Most Active Users query output](screenshots/Q1_Most_Active_Users.png)
 
-The supplied dataset SQL file contains an attribution to **Devdatta Supnekar**. Preserve that attribution.
+### Q2 — Most Liked Posts
 
-Before making the dataset SQL file publicly downloadable, verify the original source's license or obtain permission to redistribute it. If redistribution is not permitted or the license is unclear, do not commit the dataset dump. Instead, provide the source reference and setup instructions where permitted.
+![Most Liked Posts query output](screenshots/Q2_Most_Liked_Posts.png)
 
-## Notes and limitations
+### Q5 — Top Users by Follower Count
 
-- “Engagement” in this project is defined per query. It may mean likes plus comments; it should not automatically be interpreted as a percentage or as every possible form of social-media engagement.
-- The country-level average in analysis 3 is average likes per post, including posts with zero likes.
-- The country-level analysis in question 10 counts users who have at least one follower; it does not apply a minimum influencer threshold.
-- Actual findings should be described only after reviewing the executed query outputs.
+![Top Influencers query output](screenshots/Q5_Top_Influencers.png)
 
-## Author
+### Q7 — Hashtag Engagement
 
-**Name:** K KISHORE  
-**GitHub:** [K-Kishore123](https://github.com/K-Kishore123)
+![Hashtag Engagement query output](screenshots/Q7_Hashtag_Engagement.png)
+
+## Notes on interpreting the results
+
+- In Q3, the average is based on likes per post and includes posts with zero likes.
+- In Q6, “never interacted” means the user has no like records and no comment records. It does not mean the user has never interacted with the accounts they follow.
+- In Q7, a post associated with more than one hashtag contributes its likes and comments to each associated hashtag.
+- In Q10, a user is counted as a followed user when at least one follower relationship exists. The query does not apply a separate follower-count threshold.
+- Bonus 1 reports an average number of interactions per post, not a percentage-based engagement rate.
+
+## Dataset and reuse note
+
+The database setup script is included in `database/`. Before making this repository public or redistributing the dataset file, verify that its original source terms allow redistribution. If permission is unclear or does not allow redistribution, remove the dataset dump from the public repository and provide an appropriate source/setup reference instead.
+
+## Conclusion
+
+This project demonstrates how MySQL can be used to investigate social-media activity and engagement through joins, aggregations, subqueries, date/time functions, and relationship analysis. The query outputs can help explore user activity, content popularity, hashtag performance, and follower patterns.
 
 ---
 
-*This project is intended for learning and demonstrating SQL-based data analysis. Update this README if the scripts, schema, dataset source, or analysis definitions change.*
+*For questions, suggestions, or feedback, you can connect through the GitHub profile linked above.*
